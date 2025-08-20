@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的个人网站</title>
+  <!-- 引入外部样式 -->
+   <style>
+    /* 基础设置：清除默认样式，统一字体 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+/* 导航栏样式 */
+.navbar {
+  position: fixed; /* 固定在顶部 */
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent; /* 初始透明 */
+  transition: background-color 0.3s; /* 滚动时的动画 */
+  z-index: 100; /* 确保在最上层 */
+}
+
+.navbar.scrolled {
+  background: white; /* 滚动后变白 */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* 加一点阴影 */
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin-left: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #6c63ff; /*  hover时变紫色（主色调） */
+}
+
+/* 通用section样式（每个板块占满屏幕高度） */
+section {
+  min-height: 100vh;
+  padding: 100px 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+section h2 {
+  font-size: 36px;
+  margin-bottom: 50px;
+  color: #333;
+  position: relative;
+}
+
+section h2::after {
+  content: '';
+  width: 80px;
+  height: 3px;
+  background: #6c63ff;
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 首页样式 */
+.home-section {
+  background: #f9f9f9; /* 浅灰背景 */
+  text-align: center;
+}
+
+.home-content h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.home-content h1 span {
+  color: #6c63ff; /* 名字用主色调 */
+}
+
+.home-content p {
+  font-size: 20px;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%; /* 圆形头像 */
+  object-fit: cover;
+  border: 5px solid white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* 关于我样式 */
+.about-section {
+  background: white;
+}
+
+.about-content {
+  max-width: 800px;
+  text-align: center;
+  line-height: 1.8; /* 行间距 */
+  color: #555;
+  font-size: 18px;
+}
+
+.about-content p {
+  margin-bottom: 20px;
+}
+
+/* 技能/兴趣样式 */
+.skills-section {
+  background: #f9f9f9;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 自动适应屏幕的网格 */
+  gap: 30px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.skill-card {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s; /* 悬停时缩放 */
+}
+
+.skill-card:hover {
+  transform: translateY(-10px); /* 向上浮一点 */
+}
+
+.skill-card i {
+  font-size: 40px;
+  color: #6c63ff;
+  margin-bottom: 20px;
+}
+
+.skill-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.skill-card p {
+  color: #666;
+}
+
+/* 联系方式样式 */
+.contact-section {
+  background: white;
+  text-align: center;
+}
+
+.contact-info {
+  margin-bottom: 50px;
+}
+
+.contact-item {
+  margin: 20px 0;
+  font-size: 18px;
+  color: #555;
+}
+
+.contact-item i {
+  color: #6c63ff;
+  margin-right: 10px;
+  font-size: 22px;
+}
+
+.contact-item a {
+  color: #6c63ff;
+  text-decoration: none;
+}
+
+.message-box {
+  width: 100%;
+  max-width: 500px;
+  background: #f9f9f9;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.message-box input, .message-box textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.message-box button {
+  padding: 12px 30px;
+  background: #6c63ff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.message-box button:hover {
+  background: #5548e8; /* 按钮hover时加深颜色 */
+}
+
+/* 页脚样式 */
+footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+}
+
+/* 响应式设计（手机适配） */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+  
+  .nav-links li {
+    margin-left: 15px;
+  }
+  
+  section {
+    padding: 80px 20px;
+  }
+  
+  .home-content h1 {
+    font-size: 36px;
+  }
+  
+  .skills-grid {
+    grid-template-columns: 1fr; /* 手机上技能卡片单列显示 */
+  }
+}
+  .literature{
+    font-size: 48px;
+  margin-bottom: 20px;
+  color: #333;
+  }
+  .literature p{
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 1s forwards;
+  }
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+  }
+  .literature h1{
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 1s forwards;
+  }
+  .literature h1 span{
+  color: #6c63ff; 
+  }
+  .literature p:nth-child(1){animation-delay: 0.5s;}
+  .literature p:nth-child(2){animation-delay: 2.5s;}
+  .literature1 {
+    max-width: 800px;
+  text-align: center;
+  line-height: 1.8; /* 行间距 */
+  color: #555;
+  font-size: 18px;
+  }
+  .literature1 p{
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s,transition 1s;
+  }
+  .literature1 p:in-view{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+   </style>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="logo">My website</div>
+    <ul class="nav-links">
+      <li><a href="#home">首页</a></li>
+      <li><a href="#about">关于我</a></li>
+      <li><a href="#skills">兴趣爱好</a></li>
+      <li><a href="#contact">联系我</a></li>
+    </ul>
+  </nav>
+
+  <!-- 首页介绍 -->
+  <section id="home" class="home-section">
+    <div class="literature">
+      <h1>你好，我是<span>曾令鸿</span></h1> 
+      <p>这是我制作的个人网站 欢迎前来观看</p>
+    </div>
+  </section>
+
+  <!-- 关于我 -->
+  <section id="about" class="about-section">
+    <h2>关于我</h2>
+    <div class="about-content">
+      <p>我来自江西赣州 高中毕业于于都中学</p>
+      <p></p>
+      <p>这是我制作的第1个网站 以后会慢慢改进的！</p>
+    </div>
+  </section>
+
+  <!-- 兴趣 -->
+  <section id="skills" class="skills-section">
+    <h2>兴趣爱好</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <i class="fas fa-code"></i> 
+        <h3>编程入门</h3>
+        <p>会用HTML、CSS写简单网页</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-table-tennis"></i> 
+        <h3>羽毛球</h3>
+        <p>偶尔打打羽毛球</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-desktop"></i> 
+        <h3>游戏</h3>
+        <p>当然也喜欢电子游戏</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- 联系方式 -->
+  <section id="contact" class="contact-section">
+    <h2>联系我</h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <p>邮箱：3263234273@qq.com</p> 
+      </div>
+      <div class="contact-item">
+        <i class="fab fa-qq"></i>
+        <p>QQ:3263234273</p> 
+      </div>
+      <div class="contact-item">
+        <i class="fab fa-weixin"></i>
+        <p>微信：wxid_bqf6vv9m5zuj22</p> 
+      </div>
+    </div>
+    <!-- 简单的留言框 -->
+    <div class="message-box">
+      <h3>给我留言</h3>
+      <input type="text" placeholder="你的名字">
+      <textarea placeholder="想说的话..."></textarea>
+      <button onclick="alert('留言成功！我会尽快回复~')">发送</button>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>© 2025 我的个人网站 | 用HTML、CSS制作</p>
+  </footer>
+
+  <!-- 简单的JS（导航栏滚动效果） -->
+  <script>
+    // 滚动时导航栏背景变化
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>
